@@ -72,8 +72,24 @@ Requirements: Python 3.10+ and a Mistral Vibe plan with coding included (Pro, Te
 
    Quick test:
 
+   **Without `GATEWAY_KEY`** — the gateway only answers requests addressed to `localhost`, `127.0.0.1` or `[::1]`:
+
    ```sh
+   curl http://127.0.0.1:8788/health
+
    curl http://127.0.0.1:8788/v1/chat/completions \
+     -H "Content-Type: application/json" \
+     -d '{"model": "mistral-small-latest", "messages": [{"role": "user", "content": "Hello"}]}'
+   ```
+
+   **With `GATEWAY_KEY` set** — send it as `Authorization: Bearer` on every request:
+
+   ```sh
+   curl http://127.0.0.1:8788/health \
+     -H "Authorization: Bearer <GATEWAY_KEY>"
+
+   curl http://127.0.0.1:8788/v1/chat/completions \
+     -H "Authorization: Bearer <GATEWAY_KEY>" \
      -H "Content-Type: application/json" \
      -d '{"model": "mistral-small-latest", "messages": [{"role": "user", "content": "Hello"}]}'
    ```

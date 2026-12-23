@@ -8,6 +8,12 @@ Changelog conventions:
 
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- Mistral 5 Flash (`mistral-5-flash`) and Mistral 5 Nano (`mistral-5-nano`) are listed in the README model table. They are in public preview on Mistral's API, offer 1M context, image input and every reasoning level a chat app sends, and work through the gateway like the other reasoning models.
+
 ## [1.0.9] - 2026-12-06
 
 ### Added
